@@ -68,7 +68,7 @@
         layer_3_automouse {
             bindings = <
 &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
-&trans &trans &trans &trans &trans &trans &trans &mkp MCLK &mkp LCLK &mkp RCLK &mo 4 &trans
+&trans &trans &trans &trans &trans &trans &trans &mkp LCLK &mkp MCLK &mkp RCLK &mo 4 &trans
 &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
 &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
 &trans &kp LSHFT &trans &kp LGUI &kp LALT &trans &kp LCTRL &trans &trans &trans &trans &to 0 &trans &trans
@@ -78,7 +78,7 @@
         layer_4_scroll {
             bindings = <
 &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
-&trans &trans &trans &trans &trans &trans &trans &mkp MCLK &mkp LCLK &mkp RCLK &trans &trans
+&trans &trans &trans &trans &trans &trans &trans &mkp LCLK &mkp MCLK &mkp RCLK &trans &trans
 &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
 &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
 &trans &kp LSHFT &trans &kp LGUI &kp LALT &trans &kp LCTRL &trans &trans &trans &trans &to 0 &trans &trans
