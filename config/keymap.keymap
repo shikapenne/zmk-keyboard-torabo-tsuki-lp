@@ -23,6 +23,27 @@
         switch-ratio = <3>;
     };
 
+    /* language switch combos on layer 0: D+F = Eisuu (EN), J+K = Kana (JA) */
+    combos {
+        compatible = "zmk,combos";
+
+        combo_eisuu {
+            timeout-ms = <40>;
+            require-prior-idle-ms = <100>;
+            key-positions = <27 28>;
+            bindings = <&kp LANGUAGE_2>;
+            layers = <0>;
+        };
+
+        combo_kana {
+            timeout-ms = <40>;
+            require-prior-idle-ms = <100>;
+            key-positions = <33 34>;
+            bindings = <&kp LANGUAGE_1>;
+            layers = <0>;
+        };
+    };
+
     /* auto-mouse: like zip_temp_layer, but click keys / modifiers don't cancel the layer, and clicks extend it */
     auto_mouse: auto_mouse {
         compatible = "zmk,input-processor-temp-layer-ext";
