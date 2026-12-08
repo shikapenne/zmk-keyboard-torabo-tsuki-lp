@@ -32,7 +32,7 @@
             require-prior-idle-ms = <100>;
             key-positions = <27 28>;
             bindings = <&kp LANGUAGE_2>;
-            layers = <0>;
+            layers = <0 5>;
         };
 
         combo_kana {
@@ -40,7 +40,7 @@
             require-prior-idle-ms = <100>;
             key-positions = <33 34>;
             bindings = <&kp LANGUAGE_1>;
-            layers = <0>;
+            layers = <0 5>;
         };
     };
 
@@ -48,9 +48,20 @@
     auto_mouse: auto_mouse {
         compatible = "zmk,input-processor-temp-layer-ext";
         #input-processor-cells = <2>;
-        excluded-positions = <19 20 21 22 53 55 56 57 58 63 64>;
+        excluded-positions = <19 20 21 22 53 55 56 57 58>;
         /* clicking restarts the hold timer, so repeated clicks do not fall back to layer 0 */
         extend-positions = <19 20 21>;
+    };
+
+    /* Mac scroll mode: layer 5 is the mode flag (&to 5 sets it, &to 0 clears it).
+       While it is set and layer 4 (scroll) is active, layer 6 turns on and selects the Mac scroll processors. */
+    conditional_layers {
+        compatible = "zmk,conditional-layers";
+
+        mac_scroll {
+            if-layers = <4 5>;
+            then-layer = <6>;
+        };
     };
 
     keymap {
@@ -62,7 +73,7 @@
 &none &kp Q &kp W &kp E &kp R &kp T &kp Y &kp U &kp I &kp O &lt 4 P &none
 &none &kp A &kp S &kp D &kp F &kp G &none &none &kp H &kp J &kp K &kp L &kp SEMI &none
 &none &kp Z &kp X &kp C &kp V &kp B &kp ESC &kp DEL &kp N &kp M &kp COMMA &kp DOT &kp SQT &none
-&none &kp LSHFT &kp TAB &kp LALT &kp LGUI &lt 2 SPACE &kp LCTRL &kp BSPC &lt 1 RET &none &none &kp GRAVE &kp RSHFT &none
+&none &kp LSHFT &kp TAB &kp LALT &kp LGUI &lt 2 SPACE &kp LCTRL &kp BSPC &lt 1 RET &none &none &kp GRAVE &kp BSLH &none
             >;
         };
 
@@ -80,7 +91,7 @@
             bindings = <
 &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
 &trans &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2 &bt BT_SEL 3 &bt BT_SEL 4 &kp F1 &kp F2 &kp F3 &kp F4 &kp F5 &trans
-&trans &none &none &none &none &bt BT_CLR &trans &trans &kp F6 &kp F7 &kp F8 &kp F9 &kp F10 &trans
+&trans &to 0 &none &none &to 5 &bt BT_CLR &trans &trans &kp F6 &kp F7 &kp F8 &kp F9 &kp F10 &trans
 &trans &none &none &none &none &bt BT_CLR_ALL &none &none &kp F11 &kp F12 &none &none &none &trans
 &trans &trans &trans &trans &trans &trans &trans &kp DEL &trans &trans &trans &trans &trans &trans
             >;
@@ -92,7 +103,7 @@
 &trans &trans &trans &trans &trans &trans &trans &mkp LCLK &mkp MCLK &mkp RCLK &mo 4 &trans
 &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
 &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
-&trans &kp LSHFT &trans &kp LALT &kp LGUI &trans &kp LCTRL &trans &trans &trans &trans &to 0 &trans &trans
+&trans &kp LSHFT &trans &kp LALT &kp LGUI &trans &kp LCTRL &trans &trans &trans &trans &trans &trans &trans
             >;
         };
 
@@ -102,7 +113,27 @@
 &trans &trans &trans &trans &trans &trans &trans &mkp LCLK &mkp MCLK &mkp RCLK &trans &trans
 &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
 &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
-&trans &kp LSHFT &trans &kp LALT &kp LGUI &trans &kp LCTRL &trans &trans &trans &trans &to 0 &trans &trans
+&trans &kp LSHFT &trans &kp LALT &kp LGUI &trans &kp LCTRL &trans &trans &trans &trans &trans &trans &trans
+            >;
+        };
+
+        layer_5_mac {
+            bindings = <
+&trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
+&trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
+&trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
+&trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
+&trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
+            >;
+        };
+
+        layer_6_mac_scroll {
+            bindings = <
+&trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
+&trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
+&trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
+&trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
+&trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
             >;
         };
     };
@@ -112,6 +143,16 @@
     /* ball movement -> cursor, and enable layer 3 (auto-mouse) for 600 ms */
     input-processors = <&zip_xy_transform (INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT)
                         &auto_mouse 3 1000>;
+
+    /* Mac mode (must stay above scroller: the first matching override wins):
+       slower, and vertical direction reversed (horizontal unchanged, i.e. no scroll Y invert) */
+    scroller_mac {
+        layers = <6>;
+        input-processors = <&zip_xy_transform (INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT)
+                            &axis_snap
+                            &zip_xy_to_scroll_mapper
+                            &zip_scroll_scaler 1 12>;
+    };
 
     /* while layer 4 is active, ball movement becomes scrolling */
     scroller {
