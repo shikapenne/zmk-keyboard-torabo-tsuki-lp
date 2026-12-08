@@ -151,7 +151,7 @@
         input-processors = <&zip_xy_transform (INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT)
                             &axis_snap
                             &zip_xy_to_scroll_mapper
-                            &zip_scroll_scaler 1 12>;
+                            &zip_scroll_scaler 1 24>;
     };
 
     /* while layer 4 is active, ball movement becomes scrolling */
