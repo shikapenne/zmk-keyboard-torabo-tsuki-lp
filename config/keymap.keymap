@@ -32,7 +32,7 @@
             require-prior-idle-ms = <100>;
             key-positions = <27 28>;
             bindings = <&kp LANGUAGE_2>;
-            layers = <0 5>;
+            layers = <0>;
         };
 
         combo_kana {
@@ -40,7 +40,39 @@
             require-prior-idle-ms = <100>;
             key-positions = <33 34>;
             bindings = <&kp LANGUAGE_1>;
-            layers = <0 5>;
+            layers = <0>;
+        };
+
+        /* mouse layer (3) or Mac mode (5): same keys, but also drop the auto-mouse layer afterwards */
+        combo_eisuu_mouse {
+            timeout-ms = <60>;
+            require-prior-idle-ms = <100>;
+            key-positions = <27 28>;
+            bindings = <&eisuu_back>;
+            layers = <3 5>;
+        };
+
+        combo_kana_mouse {
+            timeout-ms = <60>;
+            require-prior-idle-ms = <100>;
+            key-positions = <33 34>;
+            bindings = <&kana_back>;
+            layers = <3 5>;
+        };
+    };
+
+    /* language key, then &mo 3 tapped = layer 3 off (back to layer 0) */
+    macros {
+        eisuu_back: eisuu_back {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&macro_tap &kp LANGUAGE_2 &mo 3>;
+        };
+
+        kana_back: kana_back {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&macro_tap &kp LANGUAGE_1 &mo 3>;
         };
     };
 
